@@ -15,6 +15,9 @@ class EntityGraphNode(BaseGraphNode):
     name: Name
     description: Description
 
+    #в каких чанках упоминается эта сущность. Из чанка можно выйти на нужные документы
+    chunk_ids: list[str]
+
 @dataclass
 class GraphNodeWithChunk(BaseGraphNode):
     chunk: Chunk

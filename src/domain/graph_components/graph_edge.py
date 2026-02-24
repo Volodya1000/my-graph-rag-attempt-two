@@ -8,7 +8,7 @@ from src.domain.value_objects.name import Name
 class GraphEdge:
     name: Name
 
-    source: BaseGraphNode
-    target: BaseGraphNode
+    source_id: str
+    target_id: str
 
     description:Description
