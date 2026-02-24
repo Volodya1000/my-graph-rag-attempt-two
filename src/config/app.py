@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import SettingsConfigDict
 
 from src.config.base import BaseAppSettings
@@ -22,4 +23,4 @@ class AppSettings(BaseAppSettings):
 
     # Подсистемы — создаются автоматически
     # из своих env-переменных
-    neo4j: Neo4jSettings = Neo4jSettings()
+    neo4j: Neo4jSettings = Field(default_factory=Neo4jSettings)

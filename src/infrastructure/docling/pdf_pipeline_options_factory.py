@@ -6,7 +6,8 @@ from docling.datamodel.pipeline_options import (
     TableFormerMode
 )
 
-from src.settings.parsing_settings import ParsingSettings, OcrEngineType
+from src.config.parsing_settings import ParsingSettings, OcrEngineType
+
 
 
 def build_pipeline_options(settings: ParsingSettings) -> PdfPipelineOptions:
@@ -15,9 +16,6 @@ def build_pipeline_options(settings: ParsingSettings) -> PdfPipelineOptions:
     Здесь происходит магия переключения движков.
     """
 
-    ocr_options = None
-
-    # 1. Настройка OCR движка
     if settings.ocr_engine == OcrEngineType.TESSERACT:
         ocr_options = TesseractCliOcrOptions(
             force_full_page_ocr=False,
@@ -28,8 +26,10 @@ def build_pipeline_options(settings: ParsingSettings) -> PdfPipelineOptions:
         ocr_options = EasyOcrOptions(
             force_full_page_ocr=False,
             lang=settings.easyocr_langs,
-            # use_gpu=True # Можно добавить в настройки, если есть GPU
         )
+    else:
+        # Это скажет тайп-чекеру, что None сюда никогда не попадет
+        raise ValueError(f"Неизвестный OCR движок: {settings.ocr_engine}")
 
     # 2. Настройка таблиц (общая для всех, но можно тоже вынести в if)
     table_options = TableStructureOptions(

@@ -1,6 +1,4 @@
 import logging
-import shutil
-from asyncio import subprocess
 from typing import List, Any, Optional
 
 from docling.document_converter import DocumentConverter, PdfFormatOption
@@ -10,9 +8,9 @@ from transformers import AutoTokenizer
 
 from .pdf_pipeline_options_factory import build_pipeline_options
 from .text_cleaner import TextCleaner
-from ..models.chunks import ChunkMetadata, ProcessedChunk
-from ..settings.chunking_settings import ChunkingSettings
-from ..settings.parsing_settings import ParsingSettings
+from .dtos import ChunkMetadata, ProcessedChunk
+from src.config.chunking_settings import ChunkingSettings
+from src.config.parsing_settings import ParsingSettings
 
 logging.basicConfig(level=logging.INFO)
 
