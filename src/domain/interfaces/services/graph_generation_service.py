@@ -6,5 +6,5 @@ from src.domain.entities.document import Document
 
 class GraphGenerationService(ABC):
     @abstractmethod
-    def generate_graph(self, document: Document) -> LLMGraphGenerationResult:
+    async def generate_graph(self, document: Document) -> LLMGraphGenerationResult:
         pass

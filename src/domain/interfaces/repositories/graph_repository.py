@@ -7,11 +7,11 @@ from src.domain.graph_components.graph_node import BaseGraphNode
 
 class GraphRepository(ABC):
     @abstractmethod
-    def insert_node(self,base_graph_node:BaseGraphNode)->None:
+    async def insert_node(self,base_graph_node:BaseGraphNode)->None:
         pass
 
     @abstractmethod
-    def insert_edge(self,graph_edge:GraphEdge)->None:
+    async def insert_edge(self,graph_edge:GraphEdge)->None:
         pass
 
     @abstractmethod
