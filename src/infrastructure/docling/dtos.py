@@ -12,6 +12,7 @@ class ChunkMetadata:
     doc_filename: Optional[str]
 
 
+
 @dataclass
 class ProcessedChunk:
     index: int
